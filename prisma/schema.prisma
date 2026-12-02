@@ -1,0 +1,376 @@
+// Prisma Schema for Airpool - AI-Powered Airport Shared Cab Booking Platform
+// Location: Rajiv Gandhi International Airport (RGIA), Hyderabad, Telangana, India
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  PASSENGER
+  DRIVER
+  ADMIN
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum VehicleType {
+  SEDAN
+  SUV
+  XL
+}
+
+enum FlightStatus {
+  ON_TIME
+  DELAYED
+  LANDED
+}
+
+enum TripStatus {
+  SEARCHING
+  MATCHED
+  BOOKED
+  COMPLETED
+  CANCELLED
+}
+
+enum GroupStatus {
+  FORMING
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum MemberStatus {
+  PENDING_CONFIRMATION
+  CONFIRMED
+  DECLINED
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  IN_TRANSIT
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  REFUNDED
+}
+
+enum PaymentMethod {
+  UPI
+  CARD
+  NETBANKING
+  RAZORPAY_TEST
+}
+
+enum NotificationType {
+  MATCH_FOUND
+  BOOKING_CONFIRMED
+  RIDE_STATUS
+  SYSTEM
+}
+
+enum TicketStatus {
+  OPEN
+  RESOLVED
+}
+
+// 1. User Model
+model User {
+  id               String            @id @default(uuid())
+  email            String            @unique
+  passwordHash     String
+  name             String
+  phone            String            @unique
+  role             UserRole          @default(PASSENGER)
+  gender           String?
+  emergencyContact String?
+  avatarUrl        String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  passengerProfile PassengerProfile?
+  driverProfile    DriverProfile?
+  trips            PassengerTrip[]
+  rideMemberships  RideMember[]
+  bookings         Booking[]
+  payments         Payment[]
+  notifications    Notification[]
+  reviewsGiven     Review[]          @relation("Reviewer")
+  reviewsReceived  Review[]          @relation("Reviewee")
+  tickets          SupportTicket[]
+
+  @@index([role])
+}
+
+// 2. PassengerProfile Model
+model PassengerProfile {
+  id                String   @id @default(uuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  preferredLanguage String   @default("English")
+  luggagePreference String   @default("Standard")
+  ridesCount        Int      @default(0)
+  totalSavingsINR   Float    @default(0)
+  isVerified        Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+// 3. DriverProfile Model
+model DriverProfile {
+  id                 String             @id @default(uuid())
+  userId             String             @unique
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  licenseNumber      String             @unique
+  badgeNumber        String?
+  verificationStatus VerificationStatus @default(PENDING)
+  rating             Float              @default(4.9)
+  totalRides         Int                @default(0)
+  totalEarningsINR   Float              @default(0)
+  activeVehicleId    String?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  vehicles   Vehicle[]
+  rideGroups RideGroup[]
+}
+
+// 4. Vehicle Model
+model Vehicle {
+  id              String        @id @default(uuid())
+  driverId        String
+  driver          DriverProfile @relation(fields: [driverId], references: [id], onDelete: Cascade)
+  make            String
+  model           String
+  year            Int
+  licensePlate    String        @unique
+  type            VehicleType   @default(SEDAN)
+  seatingCapacity Int           @default(4)
+  acAvailable     Boolean       @default(true)
+  isApproved      Boolean       @default(true)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  rideGroups RideGroup[]
+
+  @@index([licensePlate])
+}
+
+// 5. Flight Model
+model Flight {
+  id                 String       @id @default(uuid())
+  flightNumber       String
+  airline            String
+  arrivalAirportCode String       @default("HYD")
+  scheduledDate      DateTime
+  scheduledTime      String
+  status             FlightStatus @default(ON_TIME)
+  terminal           String       @default("T1")
+  gate               String?
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  passengerTrips PassengerTrip[]
+
+  @@index([flightNumber, scheduledDate])
+}
+
+// 6. Destination Model
+model Destination {
+  id              String   @id @default(uuid())
+  name            String
+  address         String
+  areaName        String
+  latitude        Float
+  longitude       Float
+  popularLandmark String?
+  zoneCategory    String   @default("Cyberabad")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  trips PassengerTrip[]
+
+  @@index([areaName])
+}
+
+// 7. PassengerTrip Model
+model PassengerTrip {
+  id                   String      @id @default(uuid())
+  passengerId          String
+  passenger            User        @relation(fields: [passengerId], references: [id], onDelete: Cascade)
+  flightId             String
+  flight               Flight      @relation(fields: [flightId], references: [id])
+  destinationId        String
+  destination          Destination @relation(fields: [destinationId], references: [id])
+  preferredWindowStart DateTime
+  preferredWindowEnd   DateTime
+  passengerCount       Int         @default(1)
+  luggagePieces        Int         @default(1)
+  maxDetourMinutes     Int         @default(15)
+  status               TripStatus  @default(SEARCHING)
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+
+  rideMembers RideMember[]
+
+  @@index([passengerId, status])
+}
+
+// 8. RideGroup Model
+model RideGroup {
+  id                  String         @id @default(uuid())
+  driverId            String?
+  driver              DriverProfile? @relation(fields: [driverId], references: [id])
+  vehicleId           String?
+  vehicle             Vehicle?       @relation(fields: [vehicleId], references: [id])
+  flightArrivalWindow String
+  pickupPoint         String         @default("RGIA Terminal 1 - Shared Cab Zone Pillar 14")
+  status              GroupStatus    @default(FORMING)
+  totalSeats          Int            @default(4)
+  bookedSeats         Int            @default(1)
+  baseFareINR         Float
+  perPassengerFareINR Float
+  routeDetourMinutes  Int            @default(8)
+  matchScore          Int            @default(94)
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  members  RideMember[]
+  bookings Booking[]
+  route    Route?
+
+  @@index([status])
+}
+
+// 9. RideMember Model
+model RideMember {
+  id                   String        @id @default(uuid())
+  rideGroupId          String
+  rideGroup            RideGroup     @relation(fields: [rideGroupId], references: [id], onDelete: Cascade)
+  passengerTripId      String
+  passengerTrip        PassengerTrip @relation(fields: [passengerTripId], references: [id])
+  passengerId          String
+  passenger            User          @relation(fields: [passengerId], references: [id])
+  pickupOrder          Int           @default(1)
+  dropoffOrder         Int           @default(1)
+  estimatedDropoffTime String
+  individualFareINR    Float
+  status               MemberStatus  @default(CONFIRMED)
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+
+  @@unique([rideGroupId, passengerId])
+}
+
+// 10. Booking Model
+model Booking {
+  id               String        @id @default(uuid())
+  bookingReference String        @unique
+  rideGroupId      String
+  rideGroup        RideGroup     @relation(fields: [rideGroupId], references: [id])
+  passengerId      String
+  passenger        User          @relation(fields: [passengerId], references: [id])
+  status           BookingStatus @default(PENDING_PAYMENT)
+  fareAmountINR    Float
+  paymentStatus    PaymentStatus @default(UNPAID)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  payments Payment[]
+  reviews  Review[]
+
+  @@index([bookingReference])
+}
+
+// 11. Route Model
+model Route {
+  id                   String    @id @default(uuid())
+  rideGroupId          String    @unique
+  rideGroup            RideGroup @relation(fields: [rideGroupId], references: [id], onDelete: Cascade)
+  originLat            Float     @default(17.2403) // RGIA Hyderabad latitude
+  originLng            Float     @default(78.4294) // RGIA Hyderabad longitude
+  waypointsJson        String // JSON array of stops
+  polylineCoords       String // JSON array of lat/lng path points
+  totalDistanceKm      Float
+  totalDurationMinutes Int
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}
+
+// 12. Payment Model
+model Payment {
+  id            String        @id @default(uuid())
+  bookingId     String
+  booking       Booking       @relation(fields: [bookingId], references: [id])
+  passengerId   String
+  passenger     User          @relation(fields: [passengerId], references: [id])
+  amountINR     Float
+  paymentMethod PaymentMethod @default(RAZORPAY_TEST)
+  transactionId String        @unique
+  status        PaymentStatus @default(PAID)
+  mode          String        @default("TEST_MODE")
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([transactionId])
+}
+
+// 13. Notification Model
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      NotificationType @default(SYSTEM)
+  isRead    Boolean          @default(false)
+  linkUrl   String?
+  createdAt DateTime         @default(now())
+
+  @@index([userId, isRead])
+}
+
+// 14. Review Model
+model Review {
+  id          String   @id @default(uuid())
+  bookingId   String
+  booking     Booking  @relation(fields: [bookingId], references: [id])
+  reviewerId  String
+  reviewer    User     @relation("Reviewer", fields: [reviewerId], references: [id])
+  revieweeId  String
+  reviewee    User     @relation("Reviewee", fields: [revieweeId], references: [id])
+  rating      Int      @default(5)
+  comment     String?
+  createdAt   DateTime @default(now())
+}
+
+// 15. SupportTicket Model
+model SupportTicket {
+  id        String       @id @default(uuid())
+  userId    String
+  user      User         @relation(fields: [userId], references: [id])
+  subject   String
+  category  String
+  message   String
+  status    TicketStatus @default(OPEN)
+  priority  String       @default("NORMAL")
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@index([userId, status])
+}

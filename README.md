@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Airpool – AI-Powered Airport Shared Cab Booking Platform
 
 > **"Your Flight. Your Route. Shared Fare."**  
@@ -141,3 +142,7 @@ npm run start
 - `POST /api/driver` - Update trip state (Start Ride, Complete Drop-offs)
 - `GET /api/admin` - Operations telemetry, platform KPIs, driver verifications
 - `POST /api/admin` - Verify/reject driver documents, adjust matching parameters
+=======
+# AIRPOOL
+Airpool is an AI-powered airport shared cab booking platform that connects passengers arriving at similar times and travelling to nearby destinations. Built with Next.js, TypeScript, PostgreSQL, Prisma, Gemini AI, and Supabase, it enables intelligent passenger matching, transparent fare splitting, and secure shared airport transportation.
+>>>>>>> de2d851372dd0a23729cb3577668fb3286280d95

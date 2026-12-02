@@ -248,7 +248,7 @@ export default function BookingsPage() {
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-6 py-4 bg-[#090e17] border-t border-[#f7c948]/15">
                   <div className="flex items-center gap-2 text-xs text-[#9aa8ba]">
                     <CheckCircle2 className="w-4 h-4 text-[#34d399]" />
-                    <span>Flight delay protection & RGIA verified driver badge active.</span>
+                    <span>Demo booking • Sample driver profile status (not independently verified).</span>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">

@@ -142,9 +142,9 @@ function PaymentContent() {
             <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 p-6 text-white text-center space-y-1 relative overflow-hidden">
               <div className="absolute inset-0 bg-[radial-gradient(#ffffff15_1px,transparent_1px)] [background-size:12px_12px] opacity-40" />
               <CheckCircle2 className="w-12 h-12 mx-auto drop-shadow-md text-white" />
-              <h2 className="text-xl font-bold tracking-tight">Payment Verified & Slot Guaranteed</h2>
+              <h2 className="text-xl font-bold tracking-tight">Demo Payment Complete • Sample Slot Reserved</h2>
               <p className="text-xs text-emerald-100 font-mono">
-                Transaction ID: {transactionId || "pay_rzp_test_84920"}
+                Demo transaction ID: {transactionId || "pay_rzp_test_84920"}
               </p>
             </div>
 

@@ -251,7 +251,7 @@ function DestinationSelectionContent() {
             </div>
           </div>
 
-          {/* Right Column: Interactive Map & Live Fare Estimate */}
+          {/* Right Column: Interactive Map & Illustrative Fare Estimate */}
           <div className="lg:col-span-6 space-y-6">
             <div className="aviation-card rounded-3xl p-6 border border-[#f7c948]/20 shadow-2xl space-y-4 animate-card-enter stagger-1">
               <div className="flex items-center justify-between">

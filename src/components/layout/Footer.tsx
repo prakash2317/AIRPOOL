@@ -18,12 +18,11 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-sm text-[#9aa8ba] max-w-sm leading-relaxed">
-              AI-powered airport shared cab booking platform. Connecting passengers arriving at
-              Rajiv Gandhi International Airport (RGIA) Hyderabad to share verified cabs, slash waiting times, and save up to 75% on transportation.
+              Airpool is an interactive airport ride-sharing demo for Rajiv Gandhi International Airport (RGIA), Hyderabad. Driver profiles, availability, routes and fare examples are simulated and are not independently verified.
             </p>
             <div className="flex items-center gap-2 text-xs text-[#34d399] font-medium">
               <span className="w-2 h-2 rounded-full bg-[#34d399] animate-pulse" />
-              <span>Launch Hub: RGIA Shamshabad, Hyderabad, Telangana • Pillar 14</span>
+              <span>Demo hub: RGIA Shamshabad, Hyderabad, Telangana • Pillar 14</span>
             </div>
           </div>
 
@@ -74,7 +73,7 @@ export default function Footer() {
                 <span className="text-[#9aa8ba]">RGIA Parking Reimbursement</span>
               </li>
               <li>
-                <span className="text-[#9aa8ba]">Guaranteed Return Fares</span>
+                <span className="text-[#9aa8ba]">Sample Return Fare Estimates</span>
               </li>
             </ul>
           </div>
@@ -128,9 +127,9 @@ export default function Footer() {
           <p>© 2026 Airpool Inc. All rights reserved. Initial launch at Rajiv Gandhi International Airport, Hyderabad.</p>
           <div className="flex items-center gap-4">
             <span className="bg-[#101b2a] border border-[#f7c948]/20 text-[#f7c948] px-2.5 py-1 rounded-full font-mono text-[11px]">
-              RGIA Demonstration Mode
+              Airpool Demo Mode • Simulated data
             </span>
-            <span>Safety First • Police Verified Commercial Drivers</span>
+            <span>Simulated demo data • No live driver verification</span>
           </div>
         </div>
       </div>

@@ -136,13 +136,13 @@ export default function Navbar() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34d399] opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34d399]" />
             </span>
-            <span className="font-semibold text-[#f7c948]">Live RGIA Hub</span>
-            <span className="hidden text-[#9aa8ba] sm:inline">Rajiv Gandhi Intl Airport, Hyderabad (HYD) • 18 Shared Cabs Active • Pillar 14–16</span>
-            <span className="text-[#9aa8ba] sm:hidden">RGIA (HYD) • Pillar 14</span>
+            <span className="font-semibold text-[#f7c948]">Airpool RGIA Demo Hub</span>
+            <span className="hidden text-[#9aa8ba] sm:inline">Simulated demo data • 18 sample cabs • RGIA (HYD), Pillar 14–16</span>
+            <span className="text-[#9aa8ba] sm:hidden">RGIA (HYD) • Demo data</span>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden text-[#7d8aa0] md:inline text-[11px]">Demo Mode</span>
+            <span className="hidden text-[#7d8aa0] md:inline text-[11px]">Demo Mode • Sample data</span>
             <div className="relative" ref={roleDropRef}>
               <button
                 onClick={() => setRoleDropdownOpen(!roleDropdownOpen)}

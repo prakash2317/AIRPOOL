@@ -97,8 +97,8 @@ export default function DriverDashboardPage() {
   return (
     <DashboardShell
       role="DRIVER"
-      title="Driver Hub"
-      subtitle="RGIA Hyderabad – Commercial Partner"
+      title="Airpool Driver Hub"
+      subtitle="RGIA Hyderabad • Simulated driver and trip data"
       action={
         <button
           onClick={toggleOnline}
@@ -123,7 +123,7 @@ export default function DriverDashboardPage() {
             <div>
               <div className="flex items-center gap-2 mb-1 flex-wrap">
                 <h1 className="text-xl font-bold text-white">{driver?.name ?? "Ramesh Kumar"}</h1>
-                <StatusBadge variant="success" dot>RGIA Verified Partner</StatusBadge>
+                <StatusBadge variant="success" dot>Sample Driver Profile</StatusBadge>
               </div>
               <p className="text-xs text-[#9aa8ba]">
                 Licence: {driver?.licenseNumber ?? "TS09 19991122097"} • Badge: {driver?.badgeNumber ?? "RGIA-CAB-0429"}
@@ -197,7 +197,7 @@ export default function DriverDashboardPage() {
       <Card className="border border-[#f7c948]/30 bg-[#0f1722] shadow-[0_16px_40px_rgba(0,0,0,0.5)]">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-[#f7c948]/15">
           <div>
-            <StatusBadge variant="info" dot>ACTIVE ASSIGNMENT • RGIA TERMINAL 1</StatusBadge>
+            <StatusBadge variant="info" dot>DEMO ASSIGNMENT • RGIA TERMINAL 1</StatusBadge>
             <h2 className="text-xl font-black text-white mt-2">
               Cyberabad Express
             </h2>

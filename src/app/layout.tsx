@@ -9,9 +9,9 @@ const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
 
 export const metadata: Metadata = {
-  title: "Airpool – Aviation-Grade AI Airport Shared Cabs | Hyderabad (HYD)",
+  title: "Airpool | Hyderabad Airport Shared Rides",
   description:
-    "Your flight. Your route. Shared fare. Airpool matches passengers heading to the same corridor, with AI-guided matching, verified drivers, and a smooth airport arrival experience.",
+    "Explore Airpool, a Hyderabad airport ride-sharing demo. Passenger, driver, route, fare and operational information is simulated sample data, not a live service.",
   keywords: [
     "Airport shared cab", "RGIA Hyderabad taxi share", "Airport cab pooling",
     "Gachibowli airport cab", "Hyderabad airport ride share", "SmartMatch AI ride sharing",

@@ -123,21 +123,21 @@ export default function AdminDashboardPage() {
   ] as const;
 
   const statCards = [
-    { label: "Total Passengers",  value: metrics.totalPassengers ?? 5,   icon: <Users className="w-4 h-4" />,     color: "blue"   as const },
-    { label: "Registered Drivers", value: metrics.totalDrivers ?? 2,      icon: <Car className="w-4 h-4" />,       color: "blue"   as const },
-    { label: "Verified Drivers",   value: metrics.verifiedDrivers ?? 2,   icon: <ShieldCheck className="w-4 h-4" />, color: "green" as const },
-    { label: "Total Bookings",     value: metrics.totalBookings ?? 2,      icon: <FileText className="w-4 h-4" />,  color: "blue"   as const },
-    { label: "Active Rides",       value: metrics.activeRides ?? 2,        icon: <Activity className="w-4 h-4" />,  color: "purple" as const },
-    { label: "Completed",          value: metrics.completedRides ?? 14,    icon: <CheckCircle2 className="w-4 h-4" />, color: "green" as const },
-    { label: "Platform Revenue",   value: `₹${metrics.totalRevenueINR ?? 700}`, icon: <DollarSign className="w-4 h-4" />, color: "green" as const },
-    { label: "Avg Occupancy",      value: `${metrics.avgPassengersPerRide ?? 3.4}/4`, icon: <Users className="w-4 h-4" />, color: "orange" as const },
+    { label: "Sample Passengers",  value: metrics.totalPassengers ?? 5,   icon: <Users className="w-4 h-4" />,     color: "blue"   as const },
+    { label: "Sample Driver Profiles", value: metrics.totalDrivers ?? 2,      icon: <Car className="w-4 h-4" />,       color: "blue"   as const },
+    { label: "Sample Profiles Marked Verified",   value: metrics.verifiedDrivers ?? 2,   icon: <ShieldCheck className="w-4 h-4" />, color: "green" as const },
+    { label: "Sample Bookings",     value: metrics.totalBookings ?? 2,      icon: <FileText className="w-4 h-4" />,  color: "blue"   as const },
+    { label: "Sample Active Rides",       value: metrics.activeRides ?? 2,        icon: <Activity className="w-4 h-4" />,  color: "purple" as const },
+    { label: "Sample Completed Rides",          value: metrics.completedRides ?? 14,    icon: <CheckCircle2 className="w-4 h-4" />, color: "green" as const },
+    { label: "Sample Revenue",   value: `₹${metrics.totalRevenueINR ?? 700}`, icon: <DollarSign className="w-4 h-4" />, color: "green" as const },
+    { label: "Sample Avg. Occupancy",      value: `${metrics.avgPassengersPerRide ?? 3.4}/4`, icon: <Users className="w-4 h-4" />, color: "orange" as const },
   ];
 
   return (
     <DashboardShell
       role="ADMIN"
       title="Airpool Operations"
-      subtitle="RGIA Hyderabad Hub Control Room"
+      subtitle="RGIA Hyderabad • Simulated demo data"
       action={
         <SecondaryButton
           onClick={() => setResetConfirm(true)}
@@ -151,16 +151,16 @@ export default function AdminDashboardPage() {
       {/* Header */}
       <PageHeader
         title="Operations Dashboard"
-        subtitle="Real-time visibility into Airpool RGIA operations"
-        badge="RGIA Ops Control Room"
+        subtitle="Sample metrics and driver records • Not connected to live airport systems • Verification not validated"
+        badge="Airpool Demo Operations"
         action={
           <div className="flex items-center gap-2 text-xs">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16A879] opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#16A879]" />
             </span>
-            <span className="text-[#16A879] font-semibold">Live</span>
-            <span className="text-[#667085]">Updated just now</span>
+            <span className="text-[#16A879] font-semibold">Demo data</span>
+            <span className="text-[#667085]">Simulated metrics • Not live</span>
           </div>
         }
       />
@@ -360,7 +360,7 @@ export default function AdminDashboardPage() {
       {activeTab === "BOOKINGS" && (
         <SectionCard
           title="All Bookings"
-          subtitle="Live airport passenger bookings"
+          subtitle="Sample passenger bookings • Demo data"
           action={
             <SearchField
               value={search}

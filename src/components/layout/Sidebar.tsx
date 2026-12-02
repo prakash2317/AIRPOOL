@@ -46,7 +46,7 @@ const adminNav = [
   { label: "Passengers",       href: "/admin#passengers",  icon: User },
   { label: "Drivers",          href: "/admin#drivers",     icon: Car },
   { label: "Bookings",         href: "/admin#bookings",    icon: BookOpen },
-  { label: "Live Monitoring",  href: "/admin#monitoring",  icon: MapPin },
+  { label: "Demo Monitoring",  href: "/admin#monitoring",  icon: MapPin },
   { label: "AI Analytics",     href: "/admin#ai",          icon: History },
   { label: "Payments",         href: "/admin#payments",    icon: History },
   { label: "Reports",          href: "/admin#reports",     icon: HelpCircle },
@@ -71,10 +71,10 @@ export function DashboardSidebar({ role = "PASSENGER", mobileOpen, onClose }: Si
           </div>
           <div>
             <div className="text-base font-bold text-white tracking-tight">
-              Airport<span className="text-[#f7c948]">Pool</span>
+              Air<span className="text-[#f7c948]">pool</span>
             </div>
             <div className="text-[10px] text-[#9aa8ba] font-medium tracking-tight">
-              {role === "DRIVER" ? "Driver Hub" : role === "ADMIN" ? "Operations" : "Passenger App"}
+              {role === "DRIVER" ? "Airpool Driver Hub" : role === "ADMIN" ? "Airpool Operations" : "Airpool Passenger"}
             </div>
           </div>
         </Link>
@@ -115,10 +115,10 @@ export function DashboardSidebar({ role = "PASSENGER", mobileOpen, onClose }: Si
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34d399] opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#34d399]" />
           </span>
-          <span className="text-xs font-bold text-[#34d399]">RGIA Hub Live</span>
+          <span className="text-xs font-bold text-[#34d399]">Airpool RGIA Demo Hub</span>
         </div>
         <p className="text-[11px] text-[#9aa8ba] leading-relaxed">
-          Rajiv Gandhi Intl Airport (HYD) • Terminal 1 Pillar 14 • 18 cabs active
+          Simulated sample data • 18 sample cabs • Not live airport information
         </p>
       </div>
     </aside>

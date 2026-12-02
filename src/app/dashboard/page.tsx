@@ -73,10 +73,10 @@ export default function PassengerDashboard() {
   }, [fetchBookings]);
 
   const stats = [
-    { label: "Upcoming Rides",     value: "2",       change: "+1 this week",  icon: <Calendar className="w-4 h-4" />,    color: "blue"   as const },
-    { label: "Completed Rides",    value: "14",      change: "★ 4.92 avg",    icon: <CheckCircle2 className="w-4 h-4" />, color: "green"  as const },
-    { label: "Money Saved",        value: "₹12,450", change: "75% vs Solo",   icon: <TrendingDown className="w-4 h-4" />, color: "green" as const },
-    { label: "Active RGIA Pool",   value: activeBooking ? "1" : "0", change: "Pillar 14 Reserved", icon: <Car className="w-4 h-4" />, color: "orange" as const },
+    { label: "Sample Upcoming Rides",     value: "2",       change: "Demo estimate",  icon: <Calendar className="w-4 h-4" />,    color: "blue"   as const },
+    { label: "Sample Completed Rides",    value: "14",      change: "Demo rating: 4.92",    icon: <CheckCircle2 className="w-4 h-4" />, color: "green"  as const },
+    { label: "Sample Savings",        value: "₹12,450", change: "Illustrative estimate",   icon: <TrendingDown className="w-4 h-4" />, color: "green" as const },
+    { label: "Demo RGIA Pool",   value: activeBooking ? "1" : "0", change: "Sample Pillar 14 status", icon: <Car className="w-4 h-4" />, color: "orange" as const },
   ];
 
   const quickActions = [
@@ -92,7 +92,7 @@ export default function PassengerDashboard() {
       href: "/book/matching?flight=6E%20532&dest=dest-gachibowli",
       icon: <Sparkles className="w-5 h-5 text-[#f7c948]" />,
       label: "AI SmartMatcher",
-      sub: "Scan live ORR clusters",
+      sub: "Explore sample ORR matches",
       bg: "bg-[#101b2a] border border-[#f7c948]/25",
       accent: "border-[#f7c948]/25",
     },
@@ -123,8 +123,8 @@ export default function PassengerDashboard() {
   return (
     <DashboardShell
       role="PASSENGER"
-      title="Passenger Dashboard"
-      subtitle="Rajiv Gandhi International Airport (HYD) Terminal 1"
+      title="Airpool Passenger Dashboard"
+      subtitle="RGIA Hyderabad • Simulated demo data"
     >
       {/* Greeting Banner */}
       <div className="relative overflow-hidden rounded-3xl border border-[#f7c948]/20 bg-gradient-to-br from-[#0c1322] via-[#0f1722] to-[#141f30] p-6 sm:p-8 text-white shadow-[0_20px_50px_rgba(0,0,0,0.5)] animate-card-enter">
@@ -135,7 +135,7 @@ export default function PassengerDashboard() {
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#f7c948]/10 border border-[#f7c948]/25 text-[#f7c948] text-xs font-semibold">
               <Plane className="w-3.5 h-3.5 transform -rotate-45" />
-              <span>RGIA Hyderabad Hub • Active ORR Corridor</span>
+              <span>RGIA Hyderabad Demo Hub • Sample ORR Corridor</span>
             </div>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
               {greeting}, {user?.name?.split(" ")[0] ?? "Passenger"}! 👋
@@ -205,7 +205,7 @@ export default function PassengerDashboard() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-[#f7c948]/15">
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <StatusBadge variant="success" dot>CONFIRMED & READY</StatusBadge>
+                <StatusBadge variant="success" dot>DEMO • CONFIRMED & READY</StatusBadge>
                 <span className="text-xs font-mono font-bold text-[#f7c948]">
                   Ref: {activeBooking.bookingReference}
                 </span>
@@ -301,9 +301,9 @@ export default function PassengerDashboard() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Navigation className="w-4 h-4 text-[#f7c948]" />
-                <span className="text-xs font-bold text-white">Live Route Map – Outer Ring Road Corridor</span>
+                <span className="text-xs font-bold text-white">Sample Route Preview – Outer Ring Road Corridor</span>
               </div>
-              <span className="text-xs font-mono text-[#34d399]">GPS Radar Active</span>
+              <span className="text-xs font-mono text-[#34d399]">No live GPS • Demo route</span>
             </div>
             <InteractiveMap
               originLat={RGIA_COORDINATES.lat}

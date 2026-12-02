@@ -97,7 +97,7 @@ export default function ProfilePage() {
                   <h1 className="text-2xl font-bold text-white">{user?.name}</h1>
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#0f1722] text-[#34d399] border border-[#34d399]/20 flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    Verified Passenger
+                    Sample Passenger Profile
                   </span>
                 </div>
                 <p className="text-sm text-slate-300">{user?.email}</p>

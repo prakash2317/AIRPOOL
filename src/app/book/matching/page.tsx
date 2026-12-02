@@ -43,7 +43,7 @@ function MatchingContent() {
     () => [
       {
         title: `Tracking Flight ${flightNumber} arrival slot at RGIA`,
-        detail: "Verifying live landing runway & baggage reclaim at Terminal 1",
+        detail: "Using sample flight arrival and terminal information",
       },
       {
         title: "Scanning Outer Ring Road (ORR) corridor waypoints",
@@ -55,7 +55,7 @@ function MatchingContent() {
       },
       {
         title: "Synthesizing 75% shared fare SmartMatch clusters",
-        detail: "Pairing with verified commercial Innova Crysta cabs at Pillar 14",
+        detail: "Pairing sample driver profiles and vehicles at Pillar 14",
       },
     ],
     [flightNumber]
@@ -180,17 +180,17 @@ function MatchingContent() {
               <div className="absolute bottom-4 left-3 w-2 h-2 rounded-full bg-[#7cc4ff] shadow-[0_0_8px_#7cc4ff] animate-pulse" />
             </div>
 
-            {/* Live Telemetry Progress */}
+            {/* Demo matching progress */}
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f7c948]/10 border border-[#f7c948]/30 text-xs font-mono text-[#f7c948] uppercase tracking-wider">
                 <span className="w-2 h-2 rounded-full bg-[#34d399] animate-pulse" />
-                Live RGIA SmartMatch Engine
+                Airpool SmartMatch Demo • Sample data
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#f5f7fa] tracking-tight">
                 Synthesizing Flight Groups...
               </h2>
               <p className="text-sm text-[#9aa8ba] max-w-lg mx-auto leading-relaxed">
-                Evaluating RGIA runway arrivals, Outer Ring Road expressway waypoints, and vehicle capacities for optimal passenger grouping.
+                Comparing sample flight arrivals, route waypoints, and vehicle capacities to demonstrate passenger grouping.
               </p>
             </div>
 

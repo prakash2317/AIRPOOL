@@ -54,16 +54,16 @@ export default function LandingPage() {
 
   const features = [
     { icon: <Sparkles className="w-5 h-5" />, title: "SmartMatch AI", desc: "AI matches you with travellers on the same corridor with minimal detour and the highest route fit.", color: "bg-[#f7c948]/10 text-[#f7c948]" },
-    { icon: <ShieldCheck className="w-5 h-5" />, title: "Verified Drivers", desc: "RGIA-grade commercial drivers with badge checks, profile verification, and on-road support.", color: "bg-[#34d399]/10 text-[#34d399]" },
-    { icon: <TrendingDown className="w-5 h-5" />, title: "Save Up to 75%", desc: "Split the fare and pay only your seat share across the airport corridor and route pool.", color: "bg-[#fbbf24]/10 text-[#fbbf24]" },
-    { icon: <Clock className="w-5 h-5" />, title: "Zero Wait Time", desc: "Pre-book before landing and walk straight to the verified pickup zone without queuing.", color: "bg-[#7cc4ff]/10 text-[#7cc4ff]" },
+    { icon: <ShieldCheck className="w-5 h-5" />, title: "Sample Driver Profiles", desc: "Explore example driver profiles and verification states. No driver documents are validated in this demo.", color: "bg-[#34d399]/10 text-[#34d399]" },
+    { icon: <TrendingDown className="w-5 h-5" />, title: "Illustrative Savings", desc: "Sample fares demonstrate how splitting a ride could reduce each passenger's share.", color: "bg-[#fbbf24]/10 text-[#fbbf24]" },
+    { icon: <Clock className="w-5 h-5" />, title: "Illustrative Pickup Flow", desc: "Preview a sample airport pickup journey. Live pickup availability is not provided.", color: "bg-[#7cc4ff]/10 text-[#7cc4ff]" },
   ];
 
   const steps = [
-    { n: "01", title: "Register Your Flight", desc: "Enter your flight number and we sync with live RGIA arrival timing before you land.", icon: <Plane className="w-6 h-6" /> },
+    { n: "01", title: "Register Your Flight", desc: "Enter a flight number to explore the demo flow using sample arrival data. No live RGIA feed is connected.", icon: <Plane className="w-6 h-6" /> },
     { n: "02", title: "Choose Destination", desc: "Pick your corridor from Gachibowli, Kondapur, Madhapur and more in a single tap.", icon: <MapPin className="w-6 h-6" /> },
     { n: "03", title: "AI Matches Your Group", desc: "SmartMatch groups compatible travellers and explains the route fit before you commit.", icon: <Sparkles className="w-6 h-6" /> },
-    { n: "04", title: "Ride from Pillar 14", desc: "Meet your verified driver at the dedicated airport pickup lane and head to your destination.", icon: <Car className="w-6 h-6" /> },
+    { n: "04", title: "Preview Your Ride", desc: "Review a sample pickup at Pillar 14 with a demo driver profile.", icon: <Car className="w-6 h-6" /> },
   ];
 
   const testimonials = [
@@ -196,7 +196,7 @@ export default function LandingPage() {
                       <ArrowRight className="h-4 w-4" />
                     </button>
 
-                    <p className="text-center text-[11px] uppercase tracking-[0.12em] text-[#9aa8ba]">No payment to search • Verified RGIA commercial permit cabs</p>
+                    <p className="text-center text-[11px] uppercase tracking-[0.12em] text-[#9aa8ba]">Demo experience • Sample data only • Driver permits not verified</p>
                   </form>
                 </div>
               </motion.div>
